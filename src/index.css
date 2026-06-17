@@ -1,0 +1,75 @@
+@import 'tailwindcss';
+
+/* Dispatch command-center theme, in light and dark variants.
+   The `dark` class on <html> flips every token below. */
+:root {
+  --background: #f4f6f9;
+  --surface: #ffffff;
+  --sidebar: #eaeef4;
+  --border: rgba(28, 48, 74, 0.13);
+  --border-strong: rgba(28, 48, 74, 0.22);
+  --foreground: #1a2330;
+  --muted: #5b6b80;
+  --primary: #c77a00;
+  --info: #0b79d0;
+  --success: #0f9d63;
+  --destructive: #d6383e;
+}
+
+.dark {
+  --background: #0d1117;
+  --surface: #141b24;
+  --sidebar: #0a0e13;
+  --border: rgba(148, 168, 192, 0.14);
+  --border-strong: rgba(148, 168, 192, 0.2);
+  --foreground: #e6edf5;
+  --muted: #94a8c0;
+  --primary: #ffb224;
+  --info: #3fb6ff;
+  --success: #3dd68c;
+  --destructive: #ff6166;
+}
+
+@theme inline {
+  --font-sans: 'IBM Plex Sans', sans-serif;
+  --font-mono: 'IBM Plex Mono', monospace;
+
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-sidebar: var(--sidebar);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-primary: var(--primary);
+  --color-info: var(--info);
+  --color-success: var(--success);
+  --color-destructive: var(--destructive);
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Leaflet popups, restyled to follow the active theme */
+.leaflet-popup-content-wrapper,
+.leaflet-popup-tip {
+  background: var(--surface);
+  color: var(--foreground);
+  border: 1px solid var(--border-strong);
+}
+.leaflet-popup-content {
+  font-family: var(--font-sans);
+  font-size: 13px;
+  line-height: 1.55;
+}
